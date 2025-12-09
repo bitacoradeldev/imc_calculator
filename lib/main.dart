@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:imc_calculator/core/app_colors.dart';
+import 'package:imc_calculator/screens/imc_home_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -17,7 +18,7 @@ class MainApp extends StatelessWidget {
           title: const Text("IMC Calculator"),
         ),
         backgroundColor: AppColors.background,
-        body: ,
+        body: ImcHomeScreen(),
       ),
       debugShowCheckedModeBanner: false,
     );
