@@ -14,7 +14,16 @@ class _GenderSelectorState extends State<GenderSelector> {
   Widget build(BuildContext context) {
     return const Row(
       children: [
-        
+        //hombre
+        Column(
+          children: [],
+          ),
+          //Mujer
+          Column(
+            children: [],
+          ),
+
+
       ],
     );
   }
