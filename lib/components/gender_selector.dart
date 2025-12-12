@@ -16,10 +16,11 @@ class _GenderSelectorState extends State<GenderSelector> {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        //hombre
+
+        //hombre:
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.all(12),
             child: Container(
               decoration: BoxDecoration(
                 color: selectedGender == "male"
@@ -40,10 +41,11 @@ class _GenderSelectorState extends State<GenderSelector> {
             ),
           ),
         ),
+
         //Mujer:
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.only(top: 16, left: 8, right: 16, bottom:16),
+            padding: const EdgeInsets.all(12),
             child: Container(
               decoration: BoxDecoration(
                 color: selectedGender == "female"
@@ -52,7 +54,7 @@ class _GenderSelectorState extends State<GenderSelector> {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.only(top: 16, left: 8, right: 16, bottom:16),
                 child: Column(
                   children: [
                     Image.asset("assets/images/female.png", height: 100),
