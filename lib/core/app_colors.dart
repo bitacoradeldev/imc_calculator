@@ -21,5 +21,6 @@ class AppColors {
   static const Color backgroundComponent = Color(0xFFebebeb); 
   
   // Fondo para elementos seleccionados o tarjetas destacadas (Gris medio)
-  static const Color backgroundComponentSelected = Color(0xFF272e2e); 
+  static const Color backgroundComponentSelected = Color(0xFFb4e000); 
+  //static const Color backgroundComponentSelected = Color(0xFF272e2e);
 }

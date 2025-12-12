@@ -16,26 +16,37 @@ class _GenderSelectorState extends State<GenderSelector> {
   Widget build(BuildContext context) {
     return Row(
       children: [
-
         //hombre:
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Container(
-              decoration: BoxDecoration(
-                color: selectedGender == "male"
-                    ? AppColors.backgroundComponentSelected
-                    : AppColors.backgroundComponent,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: EdgeInsets.only(top: 16, left: 16, right: 8, bottom:16),
-                child: Column(
-                  children: [
-                    Image.asset("assets/images/male.png", height: 100),
-                    SizedBox(height: 8),
-                    Text("Male", style: MyText.title),
-                  ],
+          child: GestureDetector(
+            onTap: () {
+              setState(() {
+                selectedGender = "male";
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: selectedGender == "male"
+                      ? AppColors.backgroundComponentSelected
+                      : AppColors.backgroundComponent,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    top: 16,
+                    left: 16,
+                    right: 8,
+                    bottom: 16,
+                  ),
+                  child: Column(
+                    children: [
+                      Image.asset("assets/images/male.png", height: 100),
+                      SizedBox(height: 8),
+                      Text("Male", style: MyText.title),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -44,23 +55,35 @@ class _GenderSelectorState extends State<GenderSelector> {
 
         //Mujer:
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Container(
-              decoration: BoxDecoration(
-                color: selectedGender == "female"
-                    ? AppColors.backgroundComponentSelected
-                    : AppColors.backgroundComponent,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(top: 16, left: 8, right: 16, bottom:16),
-                child: Column(
-                  children: [
-                    Image.asset("assets/images/female.png", height: 100),
-                    SizedBox(height: 8),
-                    Text("Female", style: MyText.title),
-                  ],
+          child: GestureDetector(
+            onTap: () {
+              setState(() {
+                selectedGender = "female";
+              });
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: selectedGender == "female"
+                      ? AppColors.backgroundComponentSelected
+                      : AppColors.backgroundComponent,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(
+                    top: 16,
+                    left: 8,
+                    right: 16,
+                    bottom: 16,
+                  ),
+                  child: Column(
+                    children: [
+                      Image.asset("assets/images/female.png", height: 100),
+                      SizedBox(height: 8),
+                      Text("Female", style: MyText.title),
+                    ],
+                  ),
                 ),
               ),
             ),
