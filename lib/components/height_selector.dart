@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/my_text.dart';
 
 class HeightSelector extends StatefulWidget {
@@ -28,6 +29,8 @@ class _HeightSelectorState extends State<HeightSelector> {
           },
           min: 150,
           max: 220,
+          divisions: 70,
+          activeColor: AppColors.primary,
         ),
       ],
     );

@@ -44,7 +44,7 @@ class _GenderSelectorState extends State<GenderSelector> {
                     children: [
                       Image.asset("assets/images/male.png", height: 100),
                       SizedBox(height: 8),
-                      Text("Male", style: MyText.title),
+                      Text("Male", style: MyText.title,),
                     ],
                   ),
                 ),
