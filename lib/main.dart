@@ -17,16 +17,17 @@ class MainApp extends StatelessWidget {
       title: "IMC Calculator",
 
       // Style & Theme
-      theme: ThemeData(
-        fontFamily: 'Inter',
-      ),
+      theme: ThemeData(fontFamily: 'Inter'),
       debugShowCheckedModeBanner: false,
 
       // Content
       home: Scaffold(
         appBar: AppBar(
           backgroundColor: AppColors.background,
-          title: Text("IMC Calculator".toUpperCase(), style: MyText.title),
+          title: Text(
+            "IMC Calculator".toUpperCase(),
+            style: MyText.title.copyWith(fontWeight: FontWeight.w600),
+          ),
         ),
         backgroundColor: AppColors.background,
         body: ImcHomeScreen(),
