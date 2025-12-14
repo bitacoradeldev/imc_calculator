@@ -8,9 +8,9 @@ class MyText {
     fontWeight: FontWeight.w400,//regular
   );
 
-  static final TextStyle height = TextStyle(
+  static final TextStyle bigText = TextStyle(
     color: AppColors.secondary,
-    fontSize: 20,
-    fontWeight: FontWeight.w300,
+    fontSize: 40,
+    fontWeight: FontWeight.w700,
   );
 }

@@ -18,7 +18,10 @@ class _HeightSelectorState extends State<HeightSelector> {
           "Height",
           style: MyText.title.copyWith(fontWeight: FontWeight.w300),
         ),
-        Text("$height cm"),
+        Text("$height cm", style: MyText.bigText),
+        Slider(value: height, onChanged: (value){},
+        min: 150,
+        max: 220,),
       ],
     );
   }
