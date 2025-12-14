@@ -9,7 +9,7 @@ class HeightSelector extends StatefulWidget {
 }
 
 class _HeightSelectorState extends State<HeightSelector> {
-  double height = 170; //altura inicial
+  double height = 150; //altura inicial
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -19,9 +19,16 @@ class _HeightSelectorState extends State<HeightSelector> {
           style: MyText.title.copyWith(fontWeight: FontWeight.w300),
         ),
         Text("$height cm", style: MyText.bigText),
-        Slider(value: height, onChanged: (value){},
-        min: 150,
-        max: 220,),
+        Slider(
+          value: height,
+          onChanged: (newHeight) {
+            setState(() {
+              height = newHeight;
+            });
+          },
+          min: 150,
+          max: 220,
+        ),
       ],
     );
   }
