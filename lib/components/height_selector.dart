@@ -13,26 +13,57 @@ class _HeightSelectorState extends State<HeightSelector> {
   double height = 150; //altura inicial
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          "Height",
-          style: MyText.title.copyWith(fontWeight: FontWeight.w300),
+    return Padding(
+      padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 16),
+      child: Container(
+        padding: const EdgeInsets.only(
+          top: 30,
+          bottom: 30,
+          left: 16,
+          right: 16,
         ),
-        Text("$height cm", style: MyText.bigText),
-        Slider(
-          value: height,
-          onChanged: (newHeight) {
-            setState(() {
-              height = newHeight;
-            });
-          },
-          min: 150,
-          max: 220,
-          divisions: 70,
-          activeColor: AppColors.primary,
+        decoration: BoxDecoration(
+          color: AppColors.backgroundComponent,
+          borderRadius: BorderRadius.circular(12),
         ),
-      ],
+        child: Column(
+          children: [
+            Text(
+              "Height",
+              style: MyText.title.copyWith(fontWeight: FontWeight.w300),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(height.toStringAsFixed(0), style: MyText.bigText),
+                const SizedBox(width: 1),
+                Padding(
+                  padding: const EdgeInsets.only(top: 20),
+                  child: Text(
+                    "cm",
+                    style: MyText.title.copyWith(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Slider(
+              value: height,
+              onChanged: (newHeight) {
+                setState(() {
+                  height = newHeight;
+                });
+              },
+              min: 150,
+              max: 220,
+              divisions: 70,
+              activeColor: AppColors.primary,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
