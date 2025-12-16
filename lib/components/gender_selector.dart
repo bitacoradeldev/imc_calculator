@@ -25,7 +25,7 @@ class _GenderSelectorState extends State<GenderSelector> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.only(left: 20, right: 12, top: 20, bottom: 12.5),
               child: Container(
                 decoration: BoxDecoration(
                   color: selectedGender == "male"
@@ -62,7 +62,7 @@ class _GenderSelectorState extends State<GenderSelector> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.only(left: 12, right: 20, top: 20, bottom: 12.5),
               child: Container(
                 decoration: BoxDecoration(
                   color: selectedGender == "female"

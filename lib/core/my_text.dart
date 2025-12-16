@@ -11,6 +11,6 @@ class MyText {
   static final TextStyle bigText = TextStyle(
     color: AppColors.secondary,
     fontSize: 40,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w700,//bold
   );
 }
