@@ -11,19 +11,57 @@ class ImcHomeScreen extends StatefulWidget {
 }
 
 class _ImcHomeScreenState extends State<ImcHomeScreen> {
+  int selectedAge = 20;
+  int selectedWeight = 80;
+
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        GenderSelector(),
-        HeightSelector(),
+        const GenderSelector(),
+        const HeightSelector(),
         Padding(
-          padding: EdgeInsets.only(left: 20, right: 20, top: 12.5, bottom: 10),
+          padding: const EdgeInsets.only(
+            left: 20,
+            right: 20,
+            top: 12.5,
+            bottom: 10,
+          ),
           child: Row(
             children: [
-              Expanded(child: NumberSelector(title: "Weight", initialValue: 60)),
-              SizedBox(width: 24),
-              Expanded(child: NumberSelector(title: "Age", initialValue: 20)),
+              Expanded(
+                child: NumberSelector(
+                  title: "Weight",
+                  value: selectedWeight,
+                  onDecrement: () {
+                    setState(() {
+                      selectedWeight--;
+                    });
+                  },
+                  onIncrement: () {
+                    setState(() {
+                      selectedWeight++;
+                    });
+                  },
+                ),
+              ),
+              const SizedBox(width: 24),
+              Expanded(
+                child: NumberSelector(
+                  title: "Age",
+                  value: selectedAge,
+                  onDecrement: () {
+                    setState(() {
+                      selectedAge--;
+                    });
+                  },
+                  onIncrement: () {
+                    setState(() {
+                      selectedAge++;
+                    });
+                  },
+                ),
+              ),
             ],
           ),
         ),
