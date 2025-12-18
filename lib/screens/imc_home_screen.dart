@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:imc_calculator/components/gender_selector.dart';
 import 'package:imc_calculator/components/height_selector.dart';
 import 'package:imc_calculator/components/number_selector.dart';
+import 'package:imc_calculator/core/app_colors.dart';
+import 'package:imc_calculator/core/my_text.dart';
 
 class ImcHomeScreen extends StatefulWidget {
   const ImcHomeScreen({super.key});
@@ -65,6 +67,26 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
             ],
           ),
         ),
+        Spacer(),
+        Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: SizedBox(
+            width: double.infinity,
+            height: 100,
+            child: ElevatedButton(
+              onPressed: () {},
+              style: ButtonStyle(
+                backgroundColor: WidgetStateProperty.all(AppColors.primary),
+              ),
+              child: Text(
+                "Calculate",
+                style: MyText.title.copyWith(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w600,
+                )),
+              ),
+            ),
+          ),
       ],
     );
   }
