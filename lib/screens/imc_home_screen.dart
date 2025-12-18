@@ -4,6 +4,7 @@ import 'package:imc_calculator/components/height_selector.dart';
 import 'package:imc_calculator/components/number_selector.dart';
 import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/my_text.dart';
+import 'package:imc_calculator/screens/imc_result_screen.dart';
 
 class ImcHomeScreen extends StatefulWidget {
   const ImcHomeScreen({super.key});
@@ -22,11 +23,14 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
     return Column(
       children: [
         const GenderSelector(),
-        HeightSelector(selectedHeight: selectedHeight, onHeightChange: (newHeight) {
-          setState(() {
-            selectedHeight = newHeight;
-          });
-        },),
+        HeightSelector(
+          selectedHeight: selectedHeight,
+          onHeightChange: (newHeight) {
+            setState(() {
+              selectedHeight = newHeight;
+            });
+          },
+        ),
         Padding(
           padding: const EdgeInsets.only(
             left: 20,
@@ -79,7 +83,12 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
             width: double.infinity,
             height: 100,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => ImcResultScreen()),
+                );
+              },
               style: ButtonStyle(
                 backgroundColor: WidgetStateProperty.all(AppColors.primary),
               ),
@@ -88,10 +97,11 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
                 style: MyText.title.copyWith(
                   fontSize: 32,
                   fontWeight: FontWeight.w600,
-                )),
+                ),
               ),
             ),
           ),
+        ),
       ],
     );
   }
