@@ -41,6 +41,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                 Text(widget.initialValue.toString(), style: MyText.bigText),
                 //buttons:
                 Row(
+                  mainAxisAlignment: .center,
                   children: [
                     //add(+):
                     FloatingActionButton(

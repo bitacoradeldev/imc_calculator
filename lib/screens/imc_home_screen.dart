@@ -17,11 +17,15 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
       children: [
         GenderSelector(),
         HeightSelector(),
-        Row(
-          children: [
-            NumberSelector(title: "Weight", initialValue: 60),
-            NumberSelector(title: "Age", initialValue: 20),
-          ],
+        Padding(
+          padding: EdgeInsets.only(left: 20, right: 20, top: 12.5, bottom: 10),
+          child: Row(
+            children: [
+              Expanded(child: NumberSelector(title: "Weight", initialValue: 60)),
+              SizedBox(width: 24),
+              Expanded(child: NumberSelector(title: "Age", initialValue: 20)),
+            ],
+          ),
         ),
       ],
     );

@@ -14,7 +14,7 @@ class _HeightSelectorState extends State<HeightSelector> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 20, right: 20, top: 12.5, bottom: 29),
+      padding: const EdgeInsets.only(left: 20, right: 20, top: 12.5, bottom: 12.5),
       child: Container(
         padding: const EdgeInsets.only(
           top: 25,
