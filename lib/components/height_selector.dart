@@ -3,7 +3,13 @@ import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/my_text.dart';
 
 class HeightSelector extends StatefulWidget {
-  const HeightSelector({super.key});
+
+  final double selectedHeight;
+  final Function(double) onHeightChange;
+
+  const HeightSelector({super.key, required this.selectedHeight, required this.onHeightChange});
+
+
 
   @override
   State<HeightSelector> createState() => _HeightSelectorState();
@@ -35,7 +41,7 @@ class _HeightSelectorState extends State<HeightSelector> {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(height.toStringAsFixed(0), style: MyText.bigText),
+                Text(widget.selectedHeight.toStringAsFixed(0), style: MyText.bigText),
                 const SizedBox(width: 1),
                 Padding(
                   padding: const EdgeInsets.only(top: 20),
@@ -50,10 +56,10 @@ class _HeightSelectorState extends State<HeightSelector> {
               ],
             ),
             Slider(
-              value: height,
+              value: widget.selectedHeight,
               onChanged: (newHeight) {
                 setState(() {
-                  height = newHeight;
+                  widget.onHeightChange(newHeight);
                 });
               },
               min: 150,

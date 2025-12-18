@@ -13,6 +13,7 @@ class ImcHomeScreen extends StatefulWidget {
 }
 
 class _ImcHomeScreenState extends State<ImcHomeScreen> {
+  double selectedHeight = 150;
   int selectedAge = 20;
   int selectedWeight = 80;
 
@@ -21,7 +22,11 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
     return Column(
       children: [
         const GenderSelector(),
-        const HeightSelector(),
+        HeightSelector(selectedHeight: selectedHeight, onHeightChange: (newHeight) {
+          setState(() {
+            selectedHeight = newHeight;
+          });
+        },),
         Padding(
           padding: const EdgeInsets.only(
             left: 20,
