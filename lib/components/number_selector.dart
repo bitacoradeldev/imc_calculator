@@ -27,7 +27,7 @@ class _NumberSelectorState extends State<NumberSelector> {
       ),
 
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12).copyWith(bottom: 20),
         child: Column(
           children: [
             Column(
@@ -41,7 +41,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                 Text(widget.initialValue.toString(), style: MyText.bigText),
                 //buttons:
                 Row(
-                  mainAxisAlignment: .center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     //add(+):
                     FloatingActionButton(
