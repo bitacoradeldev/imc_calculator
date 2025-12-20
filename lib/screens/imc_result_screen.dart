@@ -15,7 +15,7 @@ class ImcResultScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: Text('IMC Calculator', style: MyText.title.copyWith(fontSize: 20, fontWeight: FontWeight.w600)), centerTitle: true),
+      appBar: AppBar(title: Text('IMC Calculator', style: MyText.title.copyWith(fontSize: 20, fontWeight: FontWeight.w600)), centerTitle: true, backgroundColor: AppColors.background),
       body: SafeArea(
         child: Center(
           child: Padding(
