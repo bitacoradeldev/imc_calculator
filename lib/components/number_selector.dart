@@ -49,6 +49,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                   children: [
                     //add(-):
                     FloatingActionButton(
+                      heroTag: null,
                       onPressed: () {
                         widget.onDecrement();
                       },
@@ -59,6 +60,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                     SizedBox(width: 42),
                     //remove(+):
                     FloatingActionButton(
+                      heroTag: null,
                       onPressed: () {
                         widget.onIncrement();
                       },
