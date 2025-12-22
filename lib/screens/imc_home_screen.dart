@@ -78,7 +78,12 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
         ),
         Spacer(),
         Padding(
-          padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.only(
+                top: 25,
+                right: 23,
+                bottom: 25,
+                left: 23,
+              ),
           child: SizedBox(
             width: double.infinity,
             height: 100,
@@ -86,13 +91,20 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => ImcResultScreen(
-                    height: selectedHeight,
-                    weight: selectedWeight,
-                  )),
+                  MaterialPageRoute(
+                    builder: (context) => ImcResultScreen(
+                      height: selectedHeight,
+                      weight: selectedWeight,
+                    ),
+                  ),
                 );
               },
               style: ButtonStyle(
+                shape: WidgetStateProperty.all(
+                  RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(60),
+                  ),
+                ),
                 backgroundColor: WidgetStateProperty.all(AppColors.primary),
               ),
               child: Text(
