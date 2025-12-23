@@ -18,7 +18,7 @@ class ImcResultScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: toolbarResult(),
-      body: bodyResult(),
+      body: bodyResult(context),
     );
   }
 
@@ -32,7 +32,7 @@ class ImcResultScreen extends StatelessWidget {
   );
 
   // Body Result:
-  Padding bodyResult() {
+  Padding bodyResult(BuildContext context) {
     double imcResult = weight / ((height / 100) * (height / 100));
     return Padding(
       padding: const EdgeInsets.all(25.0),
@@ -66,22 +66,23 @@ class ImcResultScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       Text(
-                        'Normal',
+                        getTitleByIMC(imcResult),
                         style: MyText.title.copyWith(
                           fontWeight: FontWeight.w600,
-                          color: AppColors.primary,
+                          color: GetColorFromIMC(imcResult),
+                          fontSize: 22,
                         ),
                         textAlign: TextAlign.center,
                       ),
                       Text('${imcResult.toStringAsFixed(1)}', style: MyText.bigText.copyWith(
-                        fontSize: 64,
+                        fontSize: 70,
                         fontWeight: FontWeight.w700,
                       ),),
                       Text(
-                        'You have a normal body weight. Good job!',
+                        getDescriptionByIMC(imcResult),
                         style: MyText.title.copyWith(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w400,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -96,7 +97,9 @@ class ImcResultScreen extends StatelessWidget {
             width: double.infinity,
             height: 100,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.pop(context);
+              },
               style: ButtonStyle(
                 shape: WidgetStateProperty.all(
                   RoundedRectangleBorder(
@@ -117,5 +120,32 @@ class ImcResultScreen extends StatelessWidget {
         ],
       ),
     );
+  }
+  
+  Color? GetColorFromIMC(double imcResult) {
+    return switch (imcResult) {
+      < 18.5 => Colors.blue, //low weight
+      < 24.9 => Colors.green, //normal weight
+      < 29.99 => Colors.orange, //overweight
+      _ => Colors.red, //obesity
+    };
+  }
+  
+  String getTitleByIMC(double imcResult) {
+    return switch (imcResult) {
+      < 18.5 => 'Low', //low weight
+      < 24.9 => 'Normal', //normal weight
+      < 29.99 => 'Overweight', //overweight
+      _ => 'Obesity', //obesity
+    };
+  }
+  
+  String getDescriptionByIMC(double imcResult) {
+    return switch (imcResult) {
+      < 18.5 => 'You have a lower than normal body weight. You can eat a bit more.', //low weight
+      < 24.9 => 'You have a normal body weight. Good job!', //normal weight
+      < 29.99 => 'You have a higher than normal body weight. Try to exercise more.', //overweight
+      _ => 'You have a much higher than normal body weight. Consult your doctor.', //obesity
+    };
   }
 }
