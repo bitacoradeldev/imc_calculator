@@ -21,16 +21,18 @@ class MainApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
 
       // Content
-      home: Scaffold(
-        appBar: AppBar(
-          backgroundColor: AppColors.background,
-          title: Text(
-            "IMC Calculator".toUpperCase(),
-            style: MyText.title.copyWith(fontWeight: FontWeight.w600),
+      home: SafeArea(
+        child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: AppColors.background,
+            title: Text(
+              "IMC Calculator".toUpperCase(),
+              style: MyText.title.copyWith(fontWeight: FontWeight.w600),
+            ),
           ),
+          backgroundColor: AppColors.background,
+          body: ImcHomeScreen(),
         ),
-        backgroundColor: AppColors.background,
-        body: ImcHomeScreen(),
       ),
     );
   }
