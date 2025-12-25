@@ -53,7 +53,7 @@ class _GenderSelectorState extends State<GenderSelector> {
           ),
         ),
 
-        //Mujer:
+        //Female:
         Expanded(
           child: GestureDetector(
             onTap: () {

@@ -74,7 +74,7 @@ class ImcResultScreen extends StatelessWidget {
                         ),
                         textAlign: TextAlign.center,
                       ),
-                      Text('${imcResult.toStringAsFixed(1)}', style: MyText.bigText.copyWith(
+                      Text(imcResult.toStringAsFixed(1), style: MyText.bigText.copyWith(
                         fontSize: 70,
                         fontWeight: FontWeight.w700,
                       ),),
