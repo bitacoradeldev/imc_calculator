@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/my_text.dart';
 
@@ -25,26 +26,31 @@ class _GenderSelectorState extends State<GenderSelector> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.only(left: 20, right: 12, top: 20, bottom: 12.5),
+              padding: EdgeInsets.only(
+                left: 20.w,
+                right: 12.w,
+                top: 20.h,
+                bottom: 12.5.h,
+              ),
               child: Container(
                 decoration: BoxDecoration(
                   color: selectedGender == "male"
                       ? AppColors.backgroundComponentSelected
                       : AppColors.backgroundComponent,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Padding(
                   padding: EdgeInsets.only(
-                    top: 16,
-                    left: 16,
-                    right: 8,
-                    bottom: 16,
+                    top: 16.h,
+                    left: 16.w,
+                    right: 8.w,
+                    bottom: 16.h,
                   ),
                   child: Column(
                     children: [
-                      Image.asset("assets/images/male.png", height: 100),
-                      SizedBox(height: 8),
-                      Text("Male", style: MyText.title,),
+                      Image.asset("assets/images/male.png", height: 100.h),
+                      SizedBox(height: 8.h),
+                      Text("Male", style: MyText.title),
                     ],
                   ),
                 ),
@@ -62,25 +68,30 @@ class _GenderSelectorState extends State<GenderSelector> {
               });
             },
             child: Padding(
-              padding: const EdgeInsets.only(left: 12, right: 20, top: 20, bottom: 12.5),
+              padding: EdgeInsets.only(
+                left: 12.w,
+                right: 20.w,
+                top: 20.h,
+                bottom: 12.5.h,
+              ),
               child: Container(
                 decoration: BoxDecoration(
                   color: selectedGender == "female"
                       ? AppColors.backgroundComponentSelected
                       : AppColors.backgroundComponent,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.only(
-                    top: 16,
-                    left: 8,
-                    right: 16,
-                    bottom: 16,
+                  padding: EdgeInsets.only(
+                    top: 16.h,
+                    left: 8.w,
+                    right: 16.w,
+                    bottom: 16.h,
                   ),
                   child: Column(
                     children: [
-                      Image.asset("assets/images/female.png", height: 100),
-                      SizedBox(height: 8),
+                      Image.asset("assets/images/female.png", height: 100.h),
+                      SizedBox(height: 8.h),
                       Text("Female", style: MyText.title),
                     ],
                   ),

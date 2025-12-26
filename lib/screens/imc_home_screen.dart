@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:imc_calculator/components/gender_selector.dart';
 import 'package:imc_calculator/components/height_selector.dart';
 import 'package:imc_calculator/components/number_selector.dart';
@@ -21,6 +22,7 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      
       children: [
         const GenderSelector(),
         HeightSelector(
@@ -32,11 +34,11 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
           },
         ),
         Padding(
-          padding: const EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 12.5,
-            bottom: 10,
+          padding: EdgeInsets.only(
+            left: 20.w,
+            right: 20.w,
+            top: 12.5.h,
+            bottom: 10.h,
           ),
           child: Row(
             children: [
@@ -56,7 +58,7 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
                   },
                 ),
               ),
-              const SizedBox(width: 24),
+              SizedBox(width: 24.w),
               Expanded(
                 child: NumberSelector(
                   title: "Age",
@@ -76,17 +78,17 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
             ],
           ),
         ),
-        Spacer(),
+        const Spacer(),
         Padding(
-              padding: const EdgeInsets.only(
-                top: 25,
-                right: 23,
-                bottom: 25,
-                left: 23,
-              ),
+          padding: EdgeInsets.only(
+            top: 10.h,
+            right: 20.w,
+            bottom: 20.h,
+            left: 20.w,
+          ),
           child: SizedBox(
             width: double.infinity,
-            height: 100,
+            height: 105.h,
             child: ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -100,9 +102,10 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
                 );
               },
               style: ButtonStyle(
+                padding: WidgetStateProperty.all(EdgeInsets.zero),
                 shape: WidgetStateProperty.all(
                   RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(60),
+                    borderRadius: BorderRadius.circular(60.r),
                   ),
                 ),
                 backgroundColor: WidgetStateProperty.all(AppColors.primary),
@@ -110,7 +113,7 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
               child: Text(
                 "Calculate",
                 style: MyText.title.copyWith(
-                  fontSize: 32,
+                  fontSize: 32.sp,
                   fontWeight: FontWeight.w600,
                 ),
               ),
